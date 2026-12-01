@@ -414,7 +414,7 @@ export default function Booking() {
                     Prefer to call?{" "}
                     <a
                       href={`tel:${BUSINESS.phoneRaw}`}
-                      className="text-brand-purple font-medium hover:underline"
+                      className="text-brand-purple font-medium hover:underline inline-flex min-h-11 items-center"
                     >
                       <Phone size={12} className="inline mr-1" />
                       {BUSINESS.phone}

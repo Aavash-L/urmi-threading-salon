@@ -53,7 +53,7 @@ export default function Contact() {
                   <p className="font-semibold text-charcoal mb-1">Phone</p>
                   <a
                     href={`tel:${BUSINESS.phoneRaw}`}
-                    className="text-brand-purple hover:underline text-sm font-medium"
+                    className="text-brand-purple hover:underline text-sm font-medium inline-flex min-h-11 items-center"
                   >
                     {BUSINESS.phone}
                   </a>
@@ -89,7 +89,7 @@ export default function Contact() {
                   href={BUSINESS.instagram}
                   target="_blank"
                   rel="noopener noreferrer"
-                  className="flex items-center gap-2 text-sm text-gray-600 hover:text-brand-pink transition-colors"
+                  className="flex items-center gap-2 text-sm text-gray-600 hover:text-brand-pink transition-colors inline-flex min-h-11 items-center"
                   aria-label="Urmi Threading Salon on Instagram"
                 >
                   <InstagramIcon size={18} />
@@ -99,7 +99,7 @@ export default function Contact() {
                   href={BUSINESS.facebook}
                   target="_blank"
                   rel="noopener noreferrer"
-                  className="flex items-center gap-2 text-sm text-gray-600 hover:text-brand-purple transition-colors"
+                  className="flex items-center gap-2 text-sm text-gray-600 hover:text-brand-purple transition-colors inline-flex min-h-11 items-center"
                   aria-label="Urmi Threading Salon on Facebook"
                 >
                   <FacebookIcon size={18} />

@@ -63,7 +63,7 @@ export default function QuickInfo() {
             <OpenStatus className="mt-1 text-sm font-semibold" />
             <ul className="mt-3 grid grid-cols-7 gap-1 text-center" aria-label="Weekly hours">
               {[1, 2, 3, 4, 5, 6, 0].map((d) => (
-                <li key={d} className={`rounded-lg px-0.5 py-1.5 text-[10px] leading-tight sm:text-[11px] ${d === today ? "bg-brand-gradient text-white shadow-sm" : "bg-lavender-50 text-gray-600"}`}>
+                <li key={d} className={`rounded-lg px-0.5 py-1.5 text-[11px] leading-tight sm:text-xs ${d === today ? "bg-brand-gradient text-white shadow-sm" : "bg-lavender-50 text-gray-600"}`}>
                   <span className="block font-semibold">{DAYS[d]}</span>
                   <span className="block">{fmt(WEEKLY_HOURS[d][0])}</span>
                   <span className="block">{fmt(WEEKLY_HOURS[d][1])}</span>

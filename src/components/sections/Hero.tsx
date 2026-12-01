@@ -115,7 +115,7 @@ export default function Hero() {
                 href={BUSINESS.instagram}
                 target="_blank"
                 rel="noopener noreferrer"
-                className="flex items-center gap-1.5 bg-white border border-lavender-100 hover:border-brand-pink hover:shadow-md text-charcoal hover:text-brand-pink transition-all px-3.5 py-1.5 rounded-full text-xs font-semibold shadow-sm"
+                className="flex items-center gap-1.5 bg-white border border-lavender-100 hover:border-brand-pink hover:shadow-md text-charcoal hover:text-brand-pink transition-all px-4 min-h-11 rounded-full text-xs font-semibold shadow-sm"
                 aria-label="Follow Urmi Threading on Instagram"
               >
                 <svg width="13" height="13" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true">
@@ -127,7 +127,7 @@ export default function Hero() {
                 href={BUSINESS.facebook}
                 target="_blank"
                 rel="noopener noreferrer"
-                className="flex items-center gap-1.5 bg-white border border-lavender-100 hover:border-blue-500 hover:shadow-md text-charcoal hover:text-blue-600 transition-all px-3.5 py-1.5 rounded-full text-xs font-semibold shadow-sm"
+                className="flex items-center gap-1.5 bg-white border border-lavender-100 hover:border-blue-500 hover:shadow-md text-charcoal hover:text-blue-600 transition-all px-4 min-h-11 rounded-full text-xs font-semibold shadow-sm"
                 aria-label="Follow Urmi Threading on Facebook"
               >
                 <svg width="13" height="13" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true">

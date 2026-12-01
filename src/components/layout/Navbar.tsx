@@ -44,8 +44,8 @@ export default function Navbar() {
       <header
         className={`fixed top-10 left-0 right-0 z-30 transition-all duration-300 ${
           scrolled || mobileOpen
-            ? "glass shadow-lg py-3"
-            : "bg-transparent py-5"
+            ? "bg-white/95 backdrop-blur-md border-b border-lavender-100 shadow-sm py-3"
+            : "bg-transparent py-4 sm:py-5"
         }`}
       >
         <nav

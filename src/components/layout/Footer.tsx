@@ -32,7 +32,7 @@ export default function Footer() {
   const year = new Date().getFullYear();
 
   return (
-    <footer className="bg-charcoal text-white" aria-label="Site footer">
+    <footer className="bg-charcoal text-white pb-24 md:pb-0" aria-label="Site footer">
       <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-14">
         <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-10">
 
@@ -53,13 +53,13 @@ export default function Footer() {
             <p className="text-xs text-brand-pink mt-3 font-medium">
               ✨ Every 9th brow threading is FREE
             </p>
-            <div className="flex gap-4 mt-5">
+            <div className="flex gap-1 mt-4 -ml-3">
               <a
                 href={BUSINESS.instagram}
                 target="_blank"
                 rel="noopener noreferrer"
                 aria-label="Urmi Threading Salon on Instagram"
-                className="text-gray-400 hover:text-brand-pink transition-colors"
+                className="grid h-11 w-11 place-items-center rounded-full text-gray-400 hover:text-brand-pink transition-colors"
               >
                 <InstagramIcon size={20} />
               </a>
@@ -68,7 +68,7 @@ export default function Footer() {
                 target="_blank"
                 rel="noopener noreferrer"
                 aria-label="Urmi Threading Salon on Facebook"
-                className="text-gray-400 hover:text-brand-purple transition-colors"
+                className="grid h-11 w-11 place-items-center rounded-full text-gray-400 hover:text-brand-purple transition-colors"
               >
                 <FacebookIcon size={20} />
               </a>
@@ -79,7 +79,7 @@ export default function Footer() {
           <div>
             <h3 className="text-brand-pink font-semibold text-sm uppercase tracking-wider mb-5">Visit Us</h3>
             <ul className="space-y-4">
-              <li className="flex items-start gap-3">
+              <li className="flex items-center gap-3">
                 <MapPin size={15} className="text-brand-pink mt-0.5 shrink-0" />
                 <address className="text-gray-400 text-sm not-italic leading-relaxed">
                   {BUSINESS.address.street}<br />
@@ -88,13 +88,13 @@ export default function Footer() {
               </li>
               <li className="flex items-center gap-3">
                 <Phone size={15} className="text-brand-pink shrink-0" />
-                <a href={`tel:${BUSINESS.phoneRaw}`} className="text-gray-400 hover:text-white text-sm transition-colors">
+                <a href={`tel:${BUSINESS.phoneRaw}`} className="inline-flex min-h-11 items-center text-gray-400 hover:text-white text-sm transition-colors">
                   {BUSINESS.phone}
                 </a>
               </li>
               <li className="flex items-center gap-3">
                 <Mail size={15} className="text-brand-pink shrink-0" />
-                <a href="mailto:urmithreadingandbeautysalon@gmail.com" className="text-gray-400 hover:text-white text-sm transition-colors break-all">
+                <a href="mailto:urmithreadingandbeautysalon@gmail.com" className="inline-flex min-h-11 items-center text-gray-400 hover:text-white text-sm transition-colors break-all">
                   urmithreadingandbeautysalon@gmail.com
                 </a>
               </li>
@@ -104,7 +104,7 @@ export default function Footer() {
                   href={BUSINESS.instagram}
                   target="_blank"
                   rel="noopener noreferrer"
-                  className="text-gray-400 hover:text-brand-pink text-sm transition-colors"
+                  className="inline-flex min-h-11 items-center text-gray-400 hover:text-brand-pink text-sm transition-colors"
                 >
                   @urmithreading.wayne
                 </a>
@@ -132,12 +132,12 @@ export default function Footer() {
           {/* Quick Links */}
           <div>
             <h3 className="text-brand-pink font-semibold text-sm uppercase tracking-wider mb-5">Quick Links</h3>
-            <ul className="space-y-3">
+            <ul className="space-y-0.5">
               {quickLinks.map((link) => (
                 <li key={link.href}>
                   <Link
                     href={link.href}
-                    className="text-gray-400 hover:text-white text-sm transition-colors hover:translate-x-1 inline-block"
+                    className="text-gray-400 hover:text-white text-sm transition-colors hover:translate-x-1 inline-flex min-h-11 items-center"
                   >
                     {link.label}
                   </Link>
@@ -150,8 +150,8 @@ export default function Footer() {
         <div className="border-t border-gray-800 mt-12 pt-8 flex flex-col sm:flex-row items-center justify-between gap-4 text-sm text-gray-500">
           <p>© {year} Urmi Threading Salon. All rights reserved.</p>
           <div className="flex gap-6">
-            <Link href="/privacy" className="hover:text-white transition-colors">Privacy Policy</Link>
-            <Link href="/sitemap.xml" className="hover:text-white transition-colors">Sitemap</Link>
+            <Link href="/privacy" className="inline-flex min-h-11 items-center hover:text-white transition-colors">Privacy Policy</Link>
+            <Link href="/sitemap.xml" className="inline-flex min-h-11 items-center hover:text-white transition-colors">Sitemap</Link>
           </div>
         </div>
       </div>
