@@ -26,7 +26,12 @@ const directionsUrl = `https://www.google.com/maps/dir/?api=1&destination=${enco
 export default function QuickInfo() {
   const reduce = useReducedMotion();
   const [today, setToday] = useState(-1);
-  useEffect(() => { setToday(new Date(new Date().toLocaleString("en-US", { timeZone: "America/New_York" })).getDay()); }, []);
+  useEffect(() => {
+    const update = () => setToday(new Date(new Date().toLocaleString("en-US", { timeZone: "America/New_York" })).getDay());
+    update();
+    const id = setInterval(update, 60_000);
+    return () => clearInterval(id);
+  }, []);
 
   const tile = "group relative flex flex-col rounded-2xl border border-lavender-100 bg-white p-5 shadow-sm transition-all duration-300 hover:-translate-y-1 hover:border-brand-pink/40 hover:shadow-lg focus-visible:-translate-y-1";
   const icon = "mb-3 grid h-10 w-10 place-items-center rounded-xl bg-lavender-50 text-brand-pink transition-transform duration-300 group-hover:scale-110 group-hover:-rotate-6";

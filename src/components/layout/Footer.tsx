@@ -1,3 +1,4 @@
+import ProtectedEmail from "@/components/ui/ProtectedEmail";
 import Link from "next/link";
 import { MapPin, Phone, Mail, Clock, Star } from "lucide-react";
 import { BUSINESS, REVIEWS_LABEL, RATING_LABEL } from "@/lib/constants";
@@ -94,9 +95,7 @@ export default function Footer() {
               </li>
               <li className="flex items-center gap-3">
                 <Mail size={15} className="text-brand-pink shrink-0" />
-                <a href="mailto:urmithreadingandbeautysalon@gmail.com" className="inline-flex min-h-11 items-center text-gray-400 hover:text-white text-sm transition-colors break-all">
-                  urmithreadingandbeautysalon@gmail.com
-                </a>
+                <ProtectedEmail user="urmithreadingandbeautysalon" domain="gmail.com" className="inline-flex min-h-11 items-center text-gray-400 hover:text-white text-sm transition-colors break-all" />
               </li>
               <li className="flex items-center gap-3">
                 <InstagramIcon size={15} />
@@ -151,6 +150,7 @@ export default function Footer() {
           <p>© {year} Urmi Threading Salon. All rights reserved.</p>
           <div className="flex gap-6">
             <Link href="/privacy" className="inline-flex min-h-11 items-center hover:text-white transition-colors">Privacy Policy</Link>
+            <Link href="/terms" className="inline-flex min-h-11 items-center hover:text-white transition-colors">Terms</Link>
             <Link href="/sitemap.xml" className="inline-flex min-h-11 items-center hover:text-white transition-colors">Sitemap</Link>
           </div>
         </div>

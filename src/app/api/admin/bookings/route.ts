@@ -1,40 +1,45 @@
 import { NextRequest, NextResponse } from "next/server";
 import { Resend } from "resend";
-import { supabase } from "@/lib/supabase";
+import { db } from "@/lib/supabase-server";
+import { escapeHtml, forbidden, isAdmin, sameOrigin } from "@/lib/security";
 
 const resend = new Resend(process.env.RESEND_API_KEY);
 
-function isAuthed(req: NextRequest) {
-  return req.cookies.get("admin_auth")?.value === process.env.ADMIN_PASSWORD;
-}
+const STATUSES = new Set(["pending", "confirmed", "cancelled"]);
+const UUID = /^[0-9a-f]{8}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{12}$/i;
 
 export async function GET(req: NextRequest) {
-  if (!isAuthed(req)) return NextResponse.json({ error: "Unauthorized" }, { status: 401 });
+  if (!(await isAdmin(req))) return NextResponse.json({ error: "Unauthorized" }, { status: 401 });
 
-  const { data, error } = await supabase
+  const { data, error } = await db()
     .from("bookings")
     .select("*")
     .order("date", { ascending: true })
     .order("time", { ascending: true });
 
-  if (error) return NextResponse.json({ error: error.message }, { status: 500 });
-  return NextResponse.json(data);
+  if (error) return NextResponse.json({ error: "Could not load bookings" }, { status: 500 });
+  return NextResponse.json(data, { headers: { "Cache-Control": "no-store" } });
 }
 
 export async function PATCH(req: NextRequest) {
-  if (!isAuthed(req)) return NextResponse.json({ error: "Unauthorized" }, { status: 401 });
+  if (!sameOrigin(req)) return forbidden();
+  if (!(await isAdmin(req))) return NextResponse.json({ error: "Unauthorized" }, { status: 401 });
 
-  const { id, status } = await req.json();
+  const body = await req.json().catch(() => null);
+  const id = body?.id, status = body?.status;
+  if (typeof id !== "string" || !UUID.test(id) || !STATUSES.has(status)) {
+    return NextResponse.json({ error: "Invalid request" }, { status: 400 });
+  }
 
   // Fetch booking details before updating so we can email the client
-  const { data: booking } = await supabase
+  const { data: booking } = await db()
     .from("bookings")
     .select("*")
     .eq("id", id)
     .single();
 
-  const { error } = await supabase.from("bookings").update({ status }).eq("id", id);
-  if (error) return NextResponse.json({ error: error.message }, { status: 500 });
+  const { error } = await db().from("bookings").update({ status }).eq("id", id);
+  if (error) return NextResponse.json({ error: "Could not update booking" }, { status: 500 });
 
   // Send cancellation email to client
   if (status === "cancelled" && booking) {
@@ -49,7 +54,7 @@ export async function PATCH(req: NextRequest) {
       html: `
         <div style="font-family:sans-serif;max-width:500px;margin:0 auto;">
           <h2 style="color:#7E3A6C;">Appointment Cancelled</h2>
-          <p style="color:#444;line-height:1.6;">Hi ${booking.name}, your appointment for <strong>${booking.service}</strong> on <strong>${formattedDate} at ${booking.time}</strong> has been cancelled.</p>
+          <p style="color:#444;line-height:1.6;">Hi ${escapeHtml(booking.name)}, your appointment for <strong>${escapeHtml(booking.service)}</strong> on <strong>${escapeHtml(formattedDate)} at ${escapeHtml(booking.time)}</strong> has been cancelled.</p>
           <p style="color:#444;line-height:1.6;">We're sorry for any inconvenience. Please call or book again to reschedule at a time that works for you.</p>
           <div style="background:#F4EEF8;border-radius:12px;padding:16px;margin:20px 0;">
             <p style="margin:0 0 6px;font-weight:600;color:#1A1A1A;">Urmi Threading Salon</p>

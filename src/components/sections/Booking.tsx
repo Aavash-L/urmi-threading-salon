@@ -54,13 +54,14 @@ function generateTimeSlots(date: Date, serviceDuration: number): string[] {
 const phoneRegex = /^\(\d{3}\) \d{3}-\d{4}$/;
 
 const bookingSchema = z.object({
-  name: z.string().min(2, "Name must be at least 2 characters"),
+  name: z.string().trim().min(2, "Name must be at least 2 characters").max(80, "Please shorten your name"),
   phone: z.string().regex(phoneRegex, "Enter your 10-digit phone number"),
   email: z.string().email("Enter a valid email address, e.g. jane@example.com"),
   service: z.string().min(1, "Please select a service"),
   date: z.string().min(1, "Please select a preferred date"),
   time: z.string().min(1, "Please select a preferred time"),
-  notes: z.string().optional(),
+  notes: z.string().max(500, "Please keep notes under 500 characters").optional(),
+  website: z.string().optional(),
 });
 
 type BookingForm = z.infer<typeof bookingSchema>;
@@ -228,6 +229,11 @@ export default function Booking() {
                   className="space-y-5"
                   noValidate
                 >
+                  {/* Spam trap: hidden from people and screen readers; bots tend to fill it in. */}
+                  <div aria-hidden="true" className="absolute -left-[9999px] h-0 w-0 overflow-hidden">
+                    <label htmlFor="website">Leave this field empty</label>
+                    <input id="website" type="text" tabIndex={-1} autoComplete="off" {...register("website")} />
+                  </div>
                   <div className="grid grid-cols-1 sm:grid-cols-2 gap-4">
                     <div>
                       <label htmlFor="name" className="block text-sm font-medium text-charcoal mb-1.5">
