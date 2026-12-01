@@ -25,8 +25,8 @@ export default function PromoBanner() {
       href="/#offers"
       className="fixed top-0 left-0 right-0 z-40 h-10 bg-brand-gradient text-white flex items-center justify-center px-4 shadow-md overflow-hidden"
     >
-      <p className="flex items-center gap-2 text-xs sm:text-sm font-semibold tracking-wide text-center" aria-live="polite">
-        <Sparkles size={14} className="shrink-0" />
+      <p className="flex items-center gap-2 text-xs sm:text-sm font-semibold tracking-wide text-center whitespace-nowrap" aria-live="polite">
+        <Sparkles size={14} className="shrink-0 hidden sm:block" />
         <AnimatePresence mode="wait" initial={false}>
           <motion.span
             key={i}
@@ -38,7 +38,7 @@ export default function PromoBanner() {
             {MESSAGES[i]}
           </motion.span>
         </AnimatePresence>
-        <Sparkles size={14} className="shrink-0" />
+        <Sparkles size={14} className="shrink-0 hidden sm:block" />
       </p>
     </Link>
   );

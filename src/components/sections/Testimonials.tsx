@@ -43,10 +43,6 @@ function TestimonialCard({ t }: { t: typeof TESTIMONIALS[0] }) {
           <p className="font-semibold text-charcoal text-sm">{t.name}</p>
           <p className="text-xs text-gray-400">{t.service} · {t.date}</p>
         </div>
-        <div className="flex items-center gap-1 text-[10px] font-bold uppercase tracking-wide text-emerald-700 bg-emerald-50 border border-emerald-100 px-2 py-1 rounded-full">
-          <GoogleIcon />
-          Verified
-        </div>
       </div>
     </div>
   );

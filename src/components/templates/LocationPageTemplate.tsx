@@ -115,7 +115,7 @@ export default function LocationPageTemplate({ location }: LocationPageTemplateP
                     </div>
                     <div>
                       <p className="font-semibold text-charcoal text-sm">{t.name}</p>
-                      <p className="text-xs text-gray-500">Verified Google Review</p>
+                      <p className="text-xs text-gray-500">Client review</p>
                     </div>
                   </div>
                   <StarRating rating={t.rating} size={13} className="mb-2" />

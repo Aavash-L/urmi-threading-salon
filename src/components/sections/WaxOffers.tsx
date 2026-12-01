@@ -30,7 +30,7 @@ export default function WaxOffers() {
               className="relative flex flex-col sm:flex-row bg-white rounded-3xl overflow-hidden card-shadow border border-lavender-100"
             >
               {/* Ticket stub */}
-              <div className="relative bg-brand-gradient text-white sm:w-44 shrink-0 flex sm:flex-col items-center justify-center gap-3 sm:gap-0 px-6 py-6 sm:py-10 text-center">
+              <div className="shine relative bg-brand-gradient text-white sm:w-44 shrink-0 flex sm:flex-col items-center justify-center gap-3 sm:gap-0 px-6 py-6 sm:py-10 text-center">
                 <Sparkles size={80} className="absolute -right-4 -top-4 text-white/10" aria-hidden="true" />
                 <span className="text-xs font-bold uppercase tracking-[0.2em] text-white/80 sm:mb-1">Save</span>
                 <span className="font-serif text-6xl sm:text-7xl font-bold leading-none">${offer.discount}</span>

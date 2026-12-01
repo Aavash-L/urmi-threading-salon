@@ -59,7 +59,7 @@ export default function Services() {
                 whileInView={{ opacity: 1, y: 0 }}
                 viewport={{ once: true, margin: "-80px" }}
                 transition={{ duration: 0.5, delay: shouldReduce ? 0 : index * 0.1 }}
-                className="group relative bg-white rounded-2xl p-6 card-shadow border border-lavender-100 hover:border-brand-purple transition-all duration-300 flex flex-col"
+                className="group relative bg-white rounded-2xl p-6 card-shadow border border-lavender-100 hover:border-brand-pink/50 hover:-translate-y-1.5 hover:shadow-xl transition-all duration-300 flex flex-col"
               >
                 {/* Badge */}
                 <span className="absolute -top-3 left-5 text-[10px] font-bold uppercase tracking-widest bg-brand-gradient text-white px-3 py-1 rounded-full shadow-sm">
@@ -67,7 +67,7 @@ export default function Services() {
                 </span>
 
                 <div className="w-12 h-12 bg-lavender-50 rounded-xl flex items-center justify-center mb-4 mt-2 group-hover:bg-lavender-100 transition-colors">
-                  <Icon size={22} className="text-brand-purple" />
+                  <Icon size={22} className="text-brand-purple transition-transform duration-500 ease-[cubic-bezier(.34,1.56,.64,1)] group-hover:scale-125 group-hover:-rotate-12" />
                 </div>
 
                 <h3 className="font-serif text-xl font-bold text-charcoal mb-2 group-hover:text-brand-purple transition-colors">
@@ -105,7 +105,7 @@ export default function Services() {
         <div className="mt-10 text-center">
           <Link
             href="/pricing"
-            className="inline-flex items-center gap-2 bg-brand-gradient text-white font-semibold px-8 py-4 rounded-full hover:opacity-90 transition-opacity shadow-md"
+            className="shine inline-flex items-center gap-2 bg-brand-gradient text-white font-semibold px-8 py-4 rounded-full hover:opacity-90 transition-opacity shadow-md"
           >
             <Sparkles size={16} />
             View Full Menu & Pricing

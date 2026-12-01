@@ -16,7 +16,7 @@ export const BUSINESS = {
   },
   // Update these two to change the rating/review count everywhere on the site
   rating: 4.9,
-  reviewCount: 273,
+  reviewCount: 282,
   reviewsUrl: "https://g.page/r/Cfbomhoh-oQZEAE/review",
   established: 2010,
   url: "https://www.urmithreadingsalon.com",
@@ -44,9 +44,20 @@ export const BUSINESS = {
   ],
 } as const;
 
+// Opening hours by weekday (0 = Sunday), 24h "HH:MM". Keep in sync with BUSINESS.hours.
+export const WEEKLY_HOURS: Record<number, [string, string]> = {
+  0: ["11:00", "17:00"],
+  1: ["10:00", "18:30"],
+  2: ["10:00", "18:30"],
+  3: ["10:00", "18:30"],
+  4: ["10:00", "19:00"],
+  5: ["10:00", "19:00"],
+  6: ["10:00", "18:00"],
+};
+
 export const SITE_URL = "https://www.urmithreadingsalon.com";
 
-// Shown as "273+" — the exact review count with a "+" suffix.
+// Shown as "282+" — the exact review count with a "+" suffix.
 export const REVIEW_COUNT_ROUNDED = BUSINESS.reviewCount;
 export const REVIEWS_LABEL = `${REVIEW_COUNT_ROUNDED}+`;
 export const RATING_LABEL = BUSINESS.rating.toFixed(1);

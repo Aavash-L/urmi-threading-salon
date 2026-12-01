@@ -498,9 +498,6 @@ export default function EyebrowThreadingWayneNJ() {
                     <p className="font-semibold text-charcoal text-sm">{name}</p>
                     <p className="text-xs text-gray-400">{location}</p>
                   </div>
-                  <span className="text-[10px] font-bold uppercase tracking-wide text-emerald-600 bg-emerald-50 border border-emerald-100 px-2 py-0.5 rounded-full">
-                    Verified Google Review
-                  </span>
                 </div>
               </div>
             ))}

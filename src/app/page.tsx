@@ -1,7 +1,8 @@
 import type { Metadata } from "next";
 import { SITE_URL, RATING_LABEL } from "@/lib/constants";
 import Hero from "@/components/sections/Hero";
-import TrustBar from "@/components/sections/TrustBar";
+import QuickInfo from "@/components/sections/QuickInfo";
+import ServicesMarquee from "@/components/motion/ServicesMarquee";
 import WaxOffers from "@/components/sections/WaxOffers";
 import Services from "@/components/sections/Services";
 import About from "@/components/sections/About";
@@ -29,7 +30,8 @@ export default function HomePage() {
   return (
     <>
       <Hero />
-      <TrustBar />
+      <ServicesMarquee />
+      <QuickInfo />
       <WaxOffers />
       <Services />
       <About />

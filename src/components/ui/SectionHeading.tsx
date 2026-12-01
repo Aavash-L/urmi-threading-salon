@@ -59,6 +59,23 @@ export default function SectionHeading({
       >
         {title}
       </motion.h2>
+      <motion.svg
+        aria-hidden="true"
+        viewBox="0 0 120 12"
+        className={`h-3 w-28 mb-5 -mt-1 ${centered ? "mx-auto" : ""}`}
+        initial="hidden"
+        whileInView="show"
+        viewport={{ once: true }}
+      >
+        <motion.path
+          d="M2 8 C 30 1, 50 1, 60 6 S 95 11, 118 4"
+          fill="none"
+          stroke={light ? "#F7F0F1" : "#B83A6B"}
+          strokeWidth="1.8"
+          strokeLinecap="round"
+          variants={{ hidden: { pathLength: shouldReduce ? 1 : 0, opacity: 0 }, show: { pathLength: 1, opacity: 1, transition: { duration: 1.1, delay: 0.25, ease: [0.65, 0, 0.35, 1] } } }}
+        />
+      </motion.svg>
       {subtitle && (
         <motion.p
           variants={item}

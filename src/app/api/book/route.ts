@@ -104,17 +104,17 @@ export async function POST(req: NextRequest) {
     subject: `New Booking — ${body.service} on ${formattedDate}`,
     html: `
       <div style="font-family:sans-serif;max-width:500px;margin:0 auto;">
-        <h2 style="color:#A855F7;">New Appointment Booked!</h2>
+        <h2 style="color:#7E3A6C;">New Appointment Booked!</h2>
         <p style="color:#444;line-height:1.6;">You have a new confirmed booking for <strong>${body.service}</strong> on <strong>${formattedDate} at ${body.time}</strong>.</p>
         <div style="background:#F4EEF8;border-radius:12px;padding:16px;margin:20px 0;">
           <p style="margin:0 0 8px;font-weight:600;color:#1A1A1A;">Client Details</p>
           <p style="margin:0 0 4px;color:#444;font-size:13px;"><strong>Name:</strong> ${body.name}</p>
-          <p style="margin:0 0 4px;color:#444;font-size:13px;"><strong>Phone:</strong> <a href="tel:${body.phone}" style="color:#A855F7;">${body.phone}</a></p>
-          <p style="margin:0 0 4px;color:#444;font-size:13px;"><strong>Email:</strong> <a href="mailto:${body.email}" style="color:#A855F7;">${body.email}</a></p>
+          <p style="margin:0 0 4px;color:#444;font-size:13px;"><strong>Phone:</strong> <a href="tel:${body.phone}" style="color:#7E3A6C;">${body.phone}</a></p>
+          <p style="margin:0 0 4px;color:#444;font-size:13px;"><strong>Email:</strong> <a href="mailto:${body.email}" style="color:#7E3A6C;">${body.email}</a></p>
           ${body.notes ? `<p style="margin:8px 0 0;color:#666;font-size:13px;"><strong>Notes:</strong> ${body.notes}</p>` : ""}
         </div>
         <p style="font-size:13px;margin-top:16px;">
-          <a href="https://www.urmithreadingsalon.com/admin" style="color:#A855F7;">View all bookings in the admin dashboard →</a>
+          <a href="https://www.urmithreadingsalon.com/admin" style="color:#7E3A6C;">View all bookings in the admin dashboard →</a>
         </p>
         <p style="color:#999;font-size:12px;margin-top:8px;">Sent from urmithreadingsalon.com booking form</p>
       </div>
@@ -128,7 +128,7 @@ export async function POST(req: NextRequest) {
     subject: "Your appointment is confirmed!",
     html: `
       <div style="font-family:sans-serif;max-width:500px;margin:0 auto;">
-        <h2 style="color:#A855F7;">You're all set, ${body.name}!</h2>
+        <h2 style="color:#7E3A6C;">You're all set, ${body.name}!</h2>
         <p style="color:#444;line-height:1.6;">Your appointment for <strong>${body.service}</strong> on <strong>${formattedDate} at ${body.time}</strong> is confirmed.</p>
         <p style="color:#444;line-height:1.6;">We look forward to seeing you! If you need to cancel or reschedule, please call us.</p>
         <div style="background:#F4EEF8;border-radius:12px;padding:16px;margin:20px 0;">

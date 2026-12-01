@@ -5,9 +5,16 @@ import Image from "next/image";
 import Link from "next/link";
 import { motion, useScroll, useTransform } from "framer-motion";
 import { useReducedMotion } from "framer-motion";
-import { Phone, Sparkles, Star, MapPin } from "lucide-react";
+import { Phone, MapPin } from "lucide-react";
 import GradientBlob from "@/components/ui/GradientBlob";
-import { BUSINESS, REVIEWS_LABEL, RATING_LABEL } from "@/lib/constants";
+import { BUSINESS } from "@/lib/constants";
+import ThreadLine from "@/components/motion/ThreadLine";
+import OpenStatus from "@/components/motion/OpenStatus";
+import RatingBadge from "@/components/motion/RatingBadge";
+
+const HEADLINE: { t: string; accent?: boolean }[] = [
+  { t: "Flawless" }, { t: "Brows," }, { t: "Handcrafted", accent: true }, { t: "to" }, { t: "Perfection" },
+];
 import { heroImage } from "@/lib/images";
 
 export default function Hero() {
@@ -37,6 +44,7 @@ export default function Hero() {
     >
       <GradientBlob color="pink" className="-top-40 -left-40" size={600} />
       <GradientBlob color="purple" className="-bottom-40 -right-40" size={500} />
+      <ThreadLine className="hidden sm:block opacity-90" />
 
       <div className="relative w-full max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-10 sm:py-16">
         <div className="grid grid-cols-1 lg:grid-cols-2 gap-8 lg:gap-12 items-center">
@@ -57,14 +65,20 @@ export default function Hero() {
             </motion.div>
 
             {/* Heading */}
-            <motion.h1
-              variants={item}
-              className="font-serif text-4xl sm:text-5xl lg:text-6xl font-bold text-charcoal leading-tight"
-            >
-              Flawless Brows,{" "}
-              <span className="text-brand-gradient">Handcrafted</span>{" "}
-              to Perfection
-            </motion.h1>
+            <h1 className="font-serif text-4xl sm:text-5xl lg:text-6xl font-bold text-charcoal leading-tight" aria-label="Flawless Brows, Handcrafted to Perfection">
+              {HEADLINE.map((w, i) => (
+                <span key={w.t} aria-hidden="true" className="inline-block overflow-hidden align-bottom pb-[0.14em] -mb-[0.14em] mr-[0.24em] last:mr-0">
+                  <motion.span
+                    className={`inline-block ${w.accent ? "text-brand-gradient italic pr-[0.05em]" : ""}`}
+                    initial={shouldReduce ? false : { y: "115%", rotate: 4 }}
+                    animate={{ y: 0, rotate: 0 }}
+                    transition={{ delay: 0.15 + i * 0.09, duration: 0.85, ease: [0.2, 0.8, 0.2, 1] }}
+                  >
+                    {w.t}
+                  </motion.span>
+                </span>
+              ))}
+            </h1>
 
             {/* Subhead */}
             <motion.p variants={item} className="text-base sm:text-lg text-gray-600 leading-relaxed max-w-xl mx-auto lg:mx-0">
@@ -76,7 +90,7 @@ export default function Hero() {
             <motion.div variants={item} className="flex flex-col sm:flex-row gap-3 sm:gap-4">
               <Link
                 href="/book"
-                className="w-full sm:w-auto text-center bg-brand-gradient text-white font-semibold px-8 py-4 rounded-full shadow-lg hover:opacity-90 transition-opacity text-base"
+                className="shine w-full sm:w-auto text-center bg-brand-gradient text-white font-semibold px-8 py-4 rounded-full shadow-lg hover:opacity-90 transition-opacity text-base"
               >
                 Book Appointment
               </Link>
@@ -90,34 +104,8 @@ export default function Hero() {
             </motion.div>
 
             {/* Social proof */}
-            <motion.div variants={item} className="flex items-center justify-center lg:justify-start gap-4 pt-1">
-              <div className="flex -space-x-2.5" aria-hidden="true">
-                {[
-                  "1494790108377-be9c29b29330",
-                  "1544005313-94ddf0286df2",
-                  "1531746020798-e6953c6e8e04",
-                  "1534528741775-53994a69daeb",
-                ].map((id) => (
-                  <Image
-                    key={id}
-                    src={`https://images.unsplash.com/photo-${id}?w=96&h=96&fit=crop&crop=faces`}
-                    alt=""
-                    width={36}
-                    height={36}
-                    className="w-8 h-8 sm:w-9 sm:h-9 rounded-full object-cover border-2 border-white shadow-sm"
-                  />
-                ))}
-              </div>
-              <div>
-                <div className="flex items-center gap-0.5">
-                  {Array.from({ length: 5 }).map((_, i) => (
-                    <Star key={i} size={13} className="fill-amber-400 text-amber-400" />
-                  ))}
-                </div>
-                <span className="text-xs sm:text-sm text-gray-600">
-                  <strong className="text-charcoal">{RATING_LABEL} ★</strong> · {REVIEWS_LABEL} Google reviews
-                </span>
-              </div>
+            <motion.div variants={item} className="flex justify-center lg:justify-start pt-1">
+              <RatingBadge />
             </motion.div>
 
             {/* Socials */}
@@ -162,14 +150,21 @@ export default function Hero() {
                 style={{ y: imageY }}
                 className="relative rounded-3xl overflow-hidden shadow-2xl aspect-[4/5]"
               >
-                <Image
-                  src={heroImage.src}
-                  alt={heroImage.alt}
-                  fill
-                  sizes="50vw"
-                  className="object-cover object-center"
-                  priority
-                />
+                <motion.div
+                  className="absolute inset-0"
+                  initial={shouldReduce ? false : { clipPath: "inset(100% 0% 0% 0%)" }}
+                  animate={{ clipPath: "inset(0% 0% 0% 0%)" }}
+                  transition={{ duration: 1.1, delay: 0.35, ease: [0.65, 0, 0.35, 1] }}
+                >
+                  <Image
+                    src={heroImage.src}
+                    alt={heroImage.alt}
+                    fill
+                    sizes="50vw"
+                    className="object-cover object-center kenburns"
+                    priority
+                  />
+                </motion.div>
                 {/* subtle gradient overlay at bottom */}
                 <div className="absolute inset-0 bg-gradient-to-t from-black/20 via-transparent to-transparent" />
               </motion.div>
@@ -190,13 +185,9 @@ export default function Hero() {
                 transition={{ delay: 1, duration: 0.4 }}
                 className="absolute -bottom-4 -right-4 glass rounded-2xl px-4 py-3 shadow-lg flex items-center gap-2"
               >
-                <span className="relative flex h-3 w-3">
-                  <span className="animate-ping absolute inline-flex h-full w-full rounded-full bg-emerald-400 opacity-75" />
-                  <span className="relative inline-flex rounded-full h-3 w-3 bg-emerald-500" />
-                </span>
                 <div>
-                  <p className="text-xs font-bold text-charcoal">Open Today</p>
-                  <p className="text-xs text-gray-500">Walk-ins Welcome</p>
+                  <p className="text-xs font-bold text-charcoal">Walk-ins welcome</p>
+                  <OpenStatus className="text-xs text-gray-600" />
                 </div>
               </motion.div>
             </div>
@@ -220,12 +211,8 @@ export default function Hero() {
             priority
           />
           <div className="absolute inset-0 bg-gradient-to-t from-black/30 to-transparent" />
-          <div className="absolute bottom-4 left-4 flex items-center gap-2">
-            <span className="relative flex h-2.5 w-2.5">
-              <span className="animate-ping absolute inline-flex h-full w-full rounded-full bg-emerald-400 opacity-75" />
-              <span className="relative inline-flex rounded-full h-2.5 w-2.5 bg-emerald-500" />
-            </span>
-            <span className="text-white text-xs font-semibold">Open · Walk-ins Welcome</span>
+          <div className="absolute bottom-4 left-4">
+            <OpenStatus tone="light" className="text-xs font-semibold" />
           </div>
         </motion.div>
       </div>

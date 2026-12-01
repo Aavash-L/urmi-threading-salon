@@ -48,7 +48,7 @@ export async function PATCH(req: NextRequest) {
       subject: "Your appointment has been cancelled",
       html: `
         <div style="font-family:sans-serif;max-width:500px;margin:0 auto;">
-          <h2 style="color:#A855F7;">Appointment Cancelled</h2>
+          <h2 style="color:#7E3A6C;">Appointment Cancelled</h2>
           <p style="color:#444;line-height:1.6;">Hi ${booking.name}, your appointment for <strong>${booking.service}</strong> on <strong>${formattedDate} at ${booking.time}</strong> has been cancelled.</p>
           <p style="color:#444;line-height:1.6;">We're sorry for any inconvenience. Please call or book again to reschedule at a time that works for you.</p>
           <div style="background:#F4EEF8;border-radius:12px;padding:16px;margin:20px 0;">
