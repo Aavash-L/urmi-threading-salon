@@ -55,15 +55,6 @@ export const TESTIMONIALS: Testimonial[] = [
     datePublished: "2026-03-20",
   },
   {
-    id: "7",
-    name: "Fatima H.",
-    rating: 5,
-    text: "Got henna done for Eid and it was stunning. The design was exactly what I wanted — intricate, clean lines, and the color came out so deep and rich. I'll be back for every occasion from now on.",
-    service: "Henna",
-    date: "1 month ago",
-    datePublished: "2026-04-20",
-  },
-  {
     id: "8",
     name: "Aisha B.",
     rating: 5,

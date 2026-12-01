@@ -71,10 +71,6 @@ export const bookingServices: BookingService[] = [
   { name: "Basic Facial",               duration: 45,  price: 65,  category: "Facials" },
   { name: "Diamond Facial",             duration: 60,  price: 90,  category: "Facials" },
 
-  // Henna (price varies by design complexity)
-  { name: "Henna Design (hands)",       duration: 60,  price: 0,   category: "Henna" },
-  { name: "Henna Design (feet)",        duration: 90,  price: 0,   category: "Henna" },
-  { name: "Henna Design (full)",        duration: 120, price: 0,   category: "Henna" },
 ];
 
 export function getBookingServiceByName(name: string): BookingService | undefined {
@@ -253,47 +249,6 @@ export const SERVICES: Service[] = [
       "peach fuzz removal Wayne NJ",
       "facial hair removal near me",
       "threading salon Wayne NJ",
-    ],
-  },
-  {
-    id: "henna",
-    name: "Henna",
-    slug: "henna",
-    shortDescription:
-      "Traditional henna art for celebrations, events, and everyday beauty.",
-    description:
-      "Henna is a time-honored tradition from South Asia and the Middle East, now embraced worldwide for its natural beauty and cultural significance. We use 100% natural henna paste — no black henna or chemical additives — to create intricate, long-lasting designs for weddings, festivals, and everyday occasions.",
-    benefits: [
-      "100% natural ingredients, no chemicals",
-      "Designs last 1–3 weeks",
-      "Painless, relaxing application",
-      "Perfect for weddings, Eid, Diwali, and other celebrations",
-      "Customizable designs from simple to intricate",
-    ],
-    whatToExpect: [
-      "Consultation on design style and placement",
-      "Skin cleaned and dried thoroughly",
-      "Henna paste applied with precision cone",
-      "Drying time of 30–60 minutes (paste stays on)",
-      "Aftercare instructions to maximize color depth",
-    ],
-    faqs: [
-      {
-        question: "How long does henna last?",
-        answer:
-          "Henna typically lasts 1–3 weeks depending on placement and how well you care for it. Hands and feet, where skin is thicker, tend to hold color longest.",
-      },
-      {
-        question: "Is henna safe during pregnancy?",
-        answer:
-          "Natural henna is generally considered safe during pregnancy. However, avoid black henna, which contains PPD, a chemical that can cause severe reactions. Always confirm with your healthcare provider.",
-      },
-    ],
-    icon: "Palette",
-    keywords: [
-      "henna Wayne NJ",
-      "henna artist near me",
-      "mehndi Wayne NJ",
     ],
   },
 ];

@@ -76,7 +76,6 @@ export default function LocalBusinessSchema() {
         { "@type": "Offer", itemOffered: { "@type": "Service", name: "Face Threading" } },
         { "@type": "Offer", itemOffered: { "@type": "Service", name: "Body Waxing" } },
         { "@type": "Offer", itemOffered: { "@type": "Service", name: "Facials" } },
-        { "@type": "Offer", itemOffered: { "@type": "Service", name: "Henna" } },
       ],
     },
   };

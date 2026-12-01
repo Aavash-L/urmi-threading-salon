@@ -79,16 +79,6 @@ const menu = [
     ],
   },
   {
-    id: "henna",
-    label: "Henna",
-    emoji: "🌺",
-    items: [
-      { name: "Henna Design (hands)",    price: "Quote" },
-      { name: "Henna Design (feet)",     price: "Quote" },
-      { name: "Henna Design (full)",     price: "Quote" },
-    ],
-  },
-  {
     id: "gift",
     label: "Gift Cards",
     emoji: "🎁",
@@ -109,7 +99,7 @@ export default function PricingPage() {
     <div className="min-h-screen bg-lavender-50">
       {/* Header */}
       <div className="bg-white border-b border-lavender-100">
-        <div className="max-w-4xl mx-auto px-4 sm:px-6 py-16 text-center">
+        <div className="max-w-4xl mx-auto px-4 sm:px-6 pt-32 pb-16 text-center">
           <p className="text-sm font-semibold uppercase tracking-widest text-brand-purple mb-3">Full Menu</p>
           <h1 className="font-serif text-4xl sm:text-5xl font-bold text-charcoal mb-4">
             Services &amp; <span className="text-brand-gradient">Pricing</span>

@@ -1,4 +1,4 @@
-const ITEMS = ["Eyebrow threading", "Full face", "Upper lip", "Waxing", "Facials", "Henna", "Men's brows", "Walk-ins welcome"];
+const ITEMS = ["Eyebrow threading", "Full face", "Upper lip", "Waxing", "Facials", "Men's brows", "Walk-ins welcome"];
 
 /** Slow-scrolling strip of services. CSS-only so it costs nothing on phones. */
 export default function ServicesMarquee() {

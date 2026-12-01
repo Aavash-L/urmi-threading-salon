@@ -13,7 +13,11 @@ const nextConfig: NextConfig = {
     ];
   },
   async redirects() {
-    return [{ source: "/gallery", destination: "/", permanent: true }];
+    return [
+      { source: "/gallery", destination: "/", permanent: true },
+      // Henna is no longer offered; send old links to the services page.
+      { source: "/services/henna", destination: "/services", permanent: true },
+    ];
   },
   images: {
     remotePatterns: [

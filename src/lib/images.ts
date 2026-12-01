@@ -57,12 +57,6 @@ export const facialImage: ImageAsset = {
   height: 600,
 };
 
-export const hennaImage: ImageAsset = {
-  src: "https://images.unsplash.com/photo-1597346908500-28cdc8f1f1a6?w=800&q=80",
-  alt: "Intricate henna art design applied at Urmi Threading Salon Wayne NJ",
-  width: 800,
-  height: 600,
-};
 
 export const waxingImage: ImageAsset = {
   src: "https://images.unsplash.com/photo-1559599101-f09722fb4948?w=800&q=80",
@@ -89,12 +83,6 @@ export const galleryImages: ImageAsset[] = [
     alt: "Facial treatment room at Urmi Threading Salon Wayne NJ",
     width: 600,
     height: 900,
-  },
-  {
-    src: "https://images.unsplash.com/photo-1597346908500-28cdc8f1f1a6?w=600&q=80",
-    alt: "Henna design for wedding at Urmi Threading Salon",
-    width: 600,
-    height: 700,
   },
   {
     src: "https://images.unsplash.com/photo-1570172619644-dfd03ed5d881?w=600&q=80",

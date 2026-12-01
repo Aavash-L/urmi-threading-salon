@@ -221,7 +221,7 @@ export const LOCATIONS: Location[] = [
       {
         title: "All Services Under One Roof",
         description:
-          "Threading, waxing, facials, and henna. Little Falls clients love being able to take care of multiple beauty needs in one visit.",
+          "Threading, waxing, and facials. Little Falls clients love being able to take care of multiple beauty needs in one visit.",
       },
       {
         title: "No-Pressure Environment",
@@ -318,7 +318,7 @@ export const LOCATIONS: Location[] = [
       {
         title: "Full Beauty Menu",
         description:
-          "From threading to waxing, facials to henna — Paramus clients can take care of their full beauty routine in one convenient trip to Wayne.",
+          "From threading to waxing and facials — Paramus clients can take care of their full beauty routine in one convenient trip to Wayne.",
       },
     ],
     faqs: [

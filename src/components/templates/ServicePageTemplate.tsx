@@ -47,14 +47,6 @@ export default function ServicePageTemplate({ service }: ServicePageTemplateProp
       para3:
         "Regular facials, spaced 4–6 weeks apart, produce compounding benefits. The first visit cleans the slate; subsequent visits maintain the results and allow us to track how your skin is changing. Many clients notice that their home skincare products start working better after consistent facial treatments because their skin is better prepared to absorb them.",
     },
-    "henna": {
-      intro:
-        "Henna has been used for thousands of years across South Asia, the Middle East, and North Africa for body art and celebration. At Urmi Threading Salon, we work exclusively with 100% natural henna paste — no black henna, no chemical additives — to ensure safe, vibrant results on all skin types.",
-      para2:
-        "Natural henna stains the skin through a compound called lawsone, which binds to the keratin in the outer skin layer. The color develops over the first 24–48 hours, deepening from orange to a rich brown or red-brown depending on your skin tone and how well you care for the paste after application. Hands and feet, where the skin is thickest, produce the deepest, longest-lasting stains.",
-      para3:
-        "We offer henna for weddings, Eid, Diwali, baby showers, birthdays, and everyday occasions. Our design options range from simple florals and geometric patterns to intricate bridal mehndi across both hands and feet. If you're planning henna for an event, we recommend booking in advance — bridal packages especially should be scheduled 1–2 days before the celebration so the color is at its richest peak.",
-    },
   };
 
   const content = extraContent[service.id] ?? {
